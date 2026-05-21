@@ -1,0 +1,109 @@
+/api/learn/sidebar
+{
+    "data":[
+        {
+            "group_id":1,
+            "data":[
+                {
+                    "id": 1,
+                    "name": "a",
+                    "learned": true
+                },
+                {
+                    "id": 2,
+                    "name": "i",
+                    "learned": true
+                }
+            ]
+        },
+        {
+            "group_id": 2,
+            "data":[
+                {
+                    "id": 3,
+                    "name": "e",
+                    "learned": true
+                },
+                {
+                    "id": 4,
+                    "name": "u",
+                    "learned": false
+                }
+            ]
+        }
+    ]
+}
+
+/api/learn?name=i GET
+// 音素
+{
+    "data":{
+        "id": 2,
+        "name": "i",
+        "desc": "", // 怎么发音
+        "video_uuid": "",
+        "spell_pic_uuid": "",
+        "relation_chars":[
+            // 下面字的格式
+            {
+                "id": 2,
+                "name": "你",
+                "video_uuid":"",
+                "desc": "",
+                "spell_pic_uuid":"",
+            }
+        ]
+    }
+}
+
+// 单字
+{
+    "data":{
+        "id": 2,
+        "name": "你",
+        "spell":"n i",
+        "video_uuid":"",
+        "desc": "",
+        "spell_pic_uuid":"",
+    }
+}
+
+// 词语
+{
+
+}
+
+/api/learn/checkpoint?group_id=1&type=element GET
+{
+    "data":[
+        {
+            "name": "a",
+            "answer": true
+        }
+        {
+            ...
+        }
+    ]
+}
+
+
+/api/learn POST
+type id is_checkpoint
+{
+    "data":{
+        "next": "i",
+        "is_checkpoint": false
+    }
+}
+
+元音+四声表
+
+辅音表
+
+存在一个txt里面.
+元音一个一行, 辅音全部一行
+元音:
+a a的一声 a的二声...
+
+辅音:
+j k l 

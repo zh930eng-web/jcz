@@ -1,0 +1,63 @@
+// @font-face {
+//   font-family: 'Source Han Serif';
+//   src: url('@/assets/fonts/SourceHanSerifSC-VF.otf.woff2') format('woff2');
+// }
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  height: 100%;
+  overflow: hidden;
+
+  ::-webkit-scrollbar {
+    width: 0.7rem;
+    height: 0.7rem;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: $background-base;
+    border-radius: 1rem;
+  }
+}
+
+body {
+  margin: 0;
+  height: 100%;
+  font-family: sans-serif;
+}
+
+#app {
+  height: 100%;
+}
+
+/* 按钮的基本样式 */
+button:not(.el-message-box__headerbtn) {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 15px 25px;
+  border: none;
+  border-radius: 15px;
+  background: $button-base;
+  color: $text-white-base;
+  transition:
+    transform 0.2s,
+    background-color 0.2s;
+}
+
+button:not(.el-message-box__headerbtn):hover {
+  transform: translate(0, -3px);
+  background-color: $button-highlight-base;
+}
+
+// 链接，路由导航的样式
+a {
+  text-decoration: none;
+  color: $text-highlight-base;
+}
+
+a:hover {
+  text-decoration: underline;
+}

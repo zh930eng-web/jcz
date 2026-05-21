@@ -1,0 +1,109 @@
+@use './theme.scss' as *;
+
+$border-radius-base: 10px;
+$border-radius-mini: 2px;
+
+.form-container {
+  border: 3px solid $background-base;
+  border-radius: 15px;
+  min-height: 20rem;
+  max-height: 90%;
+}
+
+// 确认按钮，会更长一些
+.confirm {
+  width: 80%;
+  padding: 10px 20px;
+  border-radius: 5px;
+  font-size: 1rem;
+  margin: 1.5rem auto;
+}
+
+// 给输入框上下一定距离
+:deep(.el-input) {
+  margin: 0.8rem 0;
+}
+
+// 输入框边框样式
+:deep(.el-input-group__prepend) {
+  border-top-left-radius: $border-radius-base;
+  border-bottom-left-radius: $border-radius-base;
+}
+
+:deep(.el-input-group__prepend + .el-input__wrapper) {
+  border-radius: 0;
+  border-top-right-radius: $border-radius-base;
+  border-bottom-right-radius: $border-radius-base;
+}
+
+:deep(.el-input__wrapper) {
+  border-radius: $border-radius-base;
+}
+
+// tabs 样式
+:deep(.el-tabs__active-bar) {
+  background-color: $background-base;
+}
+
+:deep(.el-tabs__nav-wrap::after) {
+  height: 0;
+}
+
+:deep(.el-tabs__item) {
+  color: $text-gray-base;
+}
+:deep(.el-tabs__item.is-active) {
+  color: $text-highlight-base;
+}
+
+// checkbox 样式
+:deep(.el-checkbox__input.is-checked + .el-checkbox__label) {
+  color: $text-black-base;
+}
+
+:deep(.el-checkbox) {
+  color: $text-gray-base;
+}
+
+:deep(.el-checkbox__input.is-checked .el-checkbox__inner) {
+  background-color: $background-base;
+  border-color: $background-base;
+}
+
+.confirm:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.detail-form {
+  :deep(.el-input) {
+    margin: 0;
+  }
+
+  // 单选框样式
+  :deep(.el-radio) {
+    color: $text-gray-base;
+  }
+
+  :deep(.el-radio__input.is-checked + .el-radio__label) {
+    color: $text-black-base;
+  }
+
+  :deep(.el-radio__inner) {
+    border-radius: $border-radius-mini;
+  }
+
+  :deep(.el-radio__input.is-checked .el-radio__inner) {
+    background-color: transparent;
+    border-color: $background-base;
+  }
+
+  :deep(.el-radio__inner::after) {
+    width: 7px;
+    height: 7px;
+    border-radius: $border-radius-mini - 1;
+    background-color: $background-base;
+  }
+
+}
